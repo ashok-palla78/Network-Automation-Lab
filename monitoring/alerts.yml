@@ -1,0 +1,27 @@
+groups:
+  - name: network-lab
+    rules:
+      - alert: InterfaceDown
+        expr: lab_interface_up == 0
+        for: 5s
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.router }}:{{ $labels.iface }} is down"
+      - alert: OSPFNeighborMissing
+        expr: lab_ospf_full_neighbors < lab_ospf_expected_neighbors
+        for: 5s
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.router }} has lost an OSPF adjacency"
+      - alert: BGPPeerDown
+        expr: lab_bgp_established_peers < lab_bgp_expected_peers
+        for: 5s
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.router }} has lost a BGP session"
+      - alert: EndToEndUnreachable
+        expr: lab_e2e_reachable == 0
+        for: 5s
+        labels: {severity: critical}
+        annotations:
+          summary: "h1 cannot reach h2"
