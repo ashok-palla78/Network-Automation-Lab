@@ -57,10 +57,64 @@ Prometheus rules fire `InterfaceDown`, `OSPFNeighborMissing`, `BGPPeerDown`.
 - If a BGP session stays down for 20 s on healthy links, only that session is reset, so the backup path stays up.
 
 ## Results (measured on my run)
-TODO: paste the table from `docs/results.md` here.
+| Test | Detection | Packets lost (x 0.2 s) | Recovery after detection |
+|---|---|---|---|
+| r1:eth2 down (OSPF reroute) | 1.7 s | 0 | 18.0s |
+| r3:eth3 down (BGP failover) | 0.7 s | 0 | 18.1s |
 
-Screenshots: `docs/grafana.png`, `docs/alerts.png`, `docs/gre.png`, `docs/ipip.png`. Logs: `docs/netwatch.log`.
+Each test sent 300 pings, 0.2 s apart. Detection depends on the 2 s polling interval. Recovery includes a deliberate 15 s hold-down before the repair.
+
 
 ## Repo layout
 `topology.clab.yml` lab definition - `configs/` FRR configs - `scripts/` deploy, tunnels, failure tests -
 `netwatch.py` exporter and remediation - `monitoring/` Prometheus config, alert rules and Grafana dashboard.
+
+## Screenshots
+
+**Grafana dashboard during the failure tests**
+
+![Grafana dashboard during the failure tests](docs/grafana.png)
+
+**Prometheus alerts firing**
+
+![Prometheus alerts firing](docs/alerts.png)
+
+**Prometheus scraping netwatch**
+
+![Prometheus scraping netwatch](docs/prometheus-targets.png)
+
+**Detection, root cause and remediation log**
+
+![Detection, root cause and remediation log](docs/netwatch-log.png)
+
+**Test results**
+
+![Test results](docs/results.png)
+
+**Lab containers**
+
+![Lab containers](docs/containerlab.png)
+
+**OSPF neighbours on r1**
+
+![OSPF neighbours on r1](docs/ospf.png)
+
+**BGP sessions on r4**
+
+![BGP sessions on r4](docs/bgp.png)
+
+**r1 routes before the failure (two paths)**
+
+![r1 routes before the failure (two paths)](docs/routes.png)
+
+**r1 routes during the failure (one path)**
+
+![r1 routes during the failure (one path)](docs/reroute.png)
+
+**GRE packets**
+
+![GRE packets](docs/gre.png)
+
+**IP-in-IP packets**
+
+![IP-in-IP packets](docs/ipip.png)

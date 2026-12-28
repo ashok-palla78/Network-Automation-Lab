@@ -1,0 +1,9 @@
+01:29:12.483 WARNING DETECTED link down r1:eth2 [admin_down] (end-to-end h1->h2 reachable: True)
+01:29:12.483 WARNING ROOT CAUSE r1: adjacency loss [ospf 1/2, bgp 0/0] <- r1:eth2 is shut down (origin of the failure)
+01:29:12.483 WARNING DETECTED link down r3:eth1 [no_carrier] (end-to-end h1->h2 reachable: True)
+01:29:12.483 WARNING ROOT CAUSE r3: adjacency loss [ospf 1/2, bgp 1/1] <- r3:eth1 lost carrier because r1:eth2 is shut down
+01:29:28.476 INFO REMEDIATE r1:eth2 -> ip link set eth2 up (down for 16s, traffic reachable: True)
+01:29:30.450 INFO RECOVERED r1:eth2 after 18.0s (end-to-end reachable: True)
+01:29:30.450 INFO CONVERGED r1: all adjacencies restored
+01:29:30.451 INFO RECOVERED r3:eth1 after 18.0s (end-to-end reachable: True)
+01:29:30.451 INFO CONVERGED r3: all adjacencies restored
